@@ -220,10 +220,10 @@ function poseCoyote(seconds) {
   move('paw',px,py,-25+rub*12);
 }
 // Swivel the ears at their bases and lift the tail without moving the seated body.
-const restingParts = ['near-ear','far-ear','brush'].map(name => parts[name]);
+const restingParts = ['near-ear','far-ear','brush','head'].map(name => parts[name]);
 let restingPose;
 function idleCoyote(time) {
-  const t = time % 19;
+  const t = time % 14;
   function pulse(start,rise,fall) {
     const u = t-start;
     if (u <= 0 || u >= rise+fall) return 0;
@@ -235,9 +235,13 @@ function idleCoyote(time) {
     const transform = restingPose[i] + (angle ? ` rotate(${angle} ${x} ${y})` : '');
     if (node.getAttribute('transform') !== transform) node.setAttribute('transform',transform);
   }
-  turn(0,18*pulse(1.6,.14,.46)+9*pulse(2.12,.1,.29)+12*pulse(12,.18,.52),8,-4);
-  turn(1,-20*pulse(7.9,.16,.53)-10*pulse(12.23,.12,.34),-8,-4);
-  turn(2,12*pulse(4.4,.48,.86)+5*pulse(5.65,.28,.56)+9*pulse(15.4,.58,1),0,0);
+  const listenRight = pulse(2.7,.52,1.18);
+  const listenLeft = pulse(7.35,.68,1.42);
+  turn(0,26*pulse(2.54,.22,.64)+13*pulse(3.32,.15,.46)+21*pulse(12,.2,.57),8,-4);
+  turn(1,-28*pulse(7.2,.24,.81)-14*pulse(8.29,.16,.48)-12*pulse(12.25,.24,.49),-8,-4);
+  turn(3,13*listenRight-14*listenLeft,0,9);
+  turn(2,31*pulse(.45,.53,.91)+14*pulse(1.8,.32,.56)
+    +24*pulse(5.12,.67,.94)+32*pulse(9.83,.5,1.1),0,0);
 }
 let gaitFrame;
 function syncGaits() {
@@ -250,8 +254,8 @@ function syncGaits() {
   if (document.body.classList.contains('still')) return;
   const visible = runners.filter(({runner}) =>
     !runner.closest('.paused') && runner.ownerSVGElement.clientWidth);
-  if (!visible.length) return;
   const showCoyote = !dunes.closest('.paused') && dunes.closest('.seen');
+  if (!visible.length && !showCoyote) return;
   let last = performance.now();
   function tick(now) {
     if (showCoyote) {
