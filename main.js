@@ -219,6 +219,26 @@ function poseCoyote(seconds) {
   set('ankle','d',`M${jointX} ${jointY}Q${jointX-1} ${py+10} ${px} ${py}`);
   move('paw',px,py,-25+rub*12);
 }
+// Swivel the ears at their bases and lift the tail without moving the seated body.
+const restingParts = ['near-ear','far-ear','brush'].map(name => parts[name]);
+let restingPose;
+function idleCoyote(time) {
+  const t = time % 19;
+  function pulse(start,rise,fall) {
+    const u = t-start;
+    if (u <= 0 || u >= rise+fall) return 0;
+    const p = u < rise ? u/rise : (rise+fall-u)/fall;
+    return p*p*(3-2*p);
+  }
+  function turn(i,angle,x,y) {
+    const node = restingParts[i];
+    const transform = restingPose[i] + (angle ? ` rotate(${angle} ${x} ${y})` : '');
+    if (node.getAttribute('transform') !== transform) node.setAttribute('transform',transform);
+  }
+  turn(0,18*pulse(1.6,.14,.46)+9*pulse(2.12,.1,.29)+12*pulse(12,.18,.52),8,-4);
+  turn(1,-20*pulse(7.9,.16,.53)-10*pulse(12.23,.12,.34),-8,-4);
+  turn(2,12*pulse(4.4,.48,.86)+5*pulse(5.65,.28,.56)+9*pulse(15.4,.58,1),0,0);
+}
 let gaitFrame;
 function syncGaits() {
   cancelAnimationFrame(gaitFrame);
@@ -234,9 +254,16 @@ function syncGaits() {
   const showCoyote = !dunes.closest('.paused') && dunes.closest('.seen');
   let last = performance.now();
   function tick(now) {
-    if (showCoyote && elapsed < coyoteDuration) {
+    if (showCoyote) {
       elapsed += Math.min(.08,(now-last)/1000);
-      poseCoyote(elapsed);
+      if (elapsed < coyoteDuration) poseCoyote(elapsed);
+      else {
+        if (!restingPose) {
+          poseCoyote(coyoteDuration);
+          restingPose = restingParts.map(node => node.getAttribute('transform'));
+        }
+        idleCoyote(elapsed-coyoteDuration);
+      }
     }
     last = now;
     visible.forEach(item => item.pose());
