@@ -89,33 +89,77 @@ function poseCoyote(t) {
   };
   const set = (name,attr,value) => parts[name].setAttribute(attr,value);
   const move = (name,x,y,angle=0) => set(name,'transform',`translate(${x} ${y}) rotate(${angle})`);
-  const turn = ease(3.1,4.25), side = 1-turn;
-  const sit = ease(4,4.9);
-  const walk = 1-ease(3,4.2);
-  const braking = Math.min(1.2,Math.max(0,t-3));
-  const travel = 48*Math.min(t,3) + 48*braking - 20*braking**2;
-  const phase = travel / 36;
-  const lift = ease(6.3,6.85)-ease(7.85,8.4);
-  const rub = lift*Math.sin((t-6.85)*Math.PI*8);
-  const bob = Math.cos(4*Math.PI*phase)*walk;
-  const hip = -19*side, shoulder = 17*side;
-  const rump = -32+20*sit+bob;
-  const chest = -34-3*sit+bob;
-  coyote.setAttribute('transform',`translate(${travel-172.8} 0)`);
-  // Offset the four footfalls. A paw stays on the sand for half a stride.
+  const smooth = u => u*u*(3-2*u);
+  const ramp = (a,b,time=t) => smooth(Math.max(0,Math.min(1,(time-a)/(b-a))));
+  const mix = (a,b,u) => a+(b-a)*u;
+  // Project the spine and all four footprints through the same turn.
+  function frame(time) {
+    const brake = Math.max(0,Math.min(1.5,time-2.85));
+    const angle = ramp(2.85,4.28,time)*Math.PI/2;
+    return {
+      x:48*(Math.min(time,2.85)+brake-brake*brake/3)-172.8,
+      y:13*(1-ramp(2.7,4.48,time)),
+      side:Math.cos(angle), away:Math.sin(angle)
+    };
+  }
+  const center = frame(t);
+  const {side,away} = center;
+  const turn = 1-side;
+  const walk = 1-ease(3.7,4.56);
+  const sit = ease(4.36,5.19);
+  const settle = Math.sin(sit*Math.PI);
+  const lift = ease(6.26,6.86)-ease(7.88,8.43);
+  const tilt = ease(6.05,6.68)-ease(8.11,8.7);
+  const rub = (ease(6.82,6.98)-ease(7.74,7.94))*Math.sin((t-6.8)*23.6);
+  const stride = .78;
+  const phase = t/stride*2*Math.PI;
+  const roll = Math.sin(phase)*walk;
+  const hip = -19*side+away*roll-2.5*tilt;
+  const shoulder = 17*side-away*roll-2*tilt;
+  const rump = -32+20*sit+walk*Math.cos(phase*2)*1.25+settle*2;
+  const chest = -34-3*sit-walk*Math.cos(phase*2-.5)*.95+settle*2+tilt*1.8;
+  coyote.setAttribute('transform',`translate(${center.x} ${center.y})`);
+  set('shade','rx',34-12*turn);
+  // Each paw holds a fixed sand coordinate for 62% of its stride.
+  // During recovery the hock folds and the toes clear the ground.
   function leg(name,front,near,offset) {
-    const step = (phase+offset)%1;
-    const reach = (step<.5 ? 9-36*step : -9*Math.cos((step-.5)*2*Math.PI))*walk;
-    const rise = step<.5 ? 0 : 6*Math.sin((step-.5)*2*Math.PI)*walk;
-    const x = (front?shoulder:hip)+(near?1:-1)*(front?9:12)*turn;
+    const step = t/stride-offset;
+    const u = step-Math.floor(step);
+    const mid = t+(.31-u)*stride;
+    const swing = Math.max(0,(u-.62)/.38);
+    const lateral = (near?1:-1)*(front?8:12);
+    function print(time) {
+      const f = frame(time);
+      const along = front?18:-21;
+      return [f.x+along*f.side+lateral*f.away,
+        f.y+(lateral*f.side-along*f.away)*.19-3];
+    }
+    const start = print(mid), end = print(mid+stride);
+    const rise = Math.sin(swing*Math.PI)*walk;
+    const foot = mix(start[0],end[0],smooth(swing))-center.x;
+    const sole = mix(start[1],end[1],smooth(swing))-center.y-5*rise;
+    const x = (front?shoulder:hip)+lateral*.72*away;
     const y = front?chest:rump;
-    const foot = x+reach+(front?0:-4)*side;
-    const knee = x+reach*.38+(front?-3:6)*side;
-    set(name,'d',`M${x} ${y}L${knee} ${y*.63-rise}L${foot-3*side} ${-8-rise}L${foot} ${-2-rise}h${3*side}`);
+    const ankleX = foot-(front?1:4)*side-2*side*rise;
+    const ankleY = sole-(front?5:8)+sit*(front?0:6)-rise;
+    // Opposing bends at the elbow and stifle, with a separate lower joint.
+    const dx=ankleX-x, dy=ankleY-y;
+    const length=Math.max(1,Math.hypot(dx,dy));
+    const bend=Math.sqrt(Math.max(0,(front?15:14)**2-(length/2)**2));
+    const flex=(front?-1:1)*bend*side+away*lateral*.18;
+    const kneeX=x+dx*.5+flex*dy/length;
+    const kneeY=y+dy*.5-flex*dx/length;
+    const upper=`M${x} ${y}L${kneeX} ${kneeY}`;
+    set(name,'d',upper+`L${ankleX} ${ankleY}L${foot} ${sole}l${4*side} ${-away}`);
+    if(near) {
+      const muscle=front?'near-shoulder':'thigh';
+      set(muscle,'d',upper);
+      set(muscle,'opacity',1-turn);
+    }
   }
   leg('far-hind',false,false,.5);
-  leg('far-front',true,false,.25);
-  leg('near-front',true,true,.75);
+  leg('far-front',true,false,.75);
+  leg('near-front',true,true,.25);
   leg('near-hind',false,true,0);
   set('torso','d',`M${hip-12} ${rump} Q${hip-12} ${rump-13} ${hip+2} ${rump-13}
     L${shoulder} ${chest-12} Q${shoulder+14} ${chest-14} ${shoulder+11} ${chest+9}
@@ -124,23 +168,40 @@ function poseCoyote(t) {
   set('bib','opacity',side);
   move('haunch',hip,rump);
   set('haunch','opacity',sit);
-  move('brush',hip-9*side,rump-4+7*sit,-32*side+walk*5*Math.sin(phase*Math.PI*2));
-  move('ruff',shoulder+4*side,chest-6,-side*18);
-  const hx = 27*side+lift*4, hy = chest-16+lift*2;
-  move('head',hx,hy,side*8+lift*12+rub*1.5);
-  move('near-ear',-14*side,0,-side*18+rub*8);
-  move('far-ear',20*side,0,side*10);
-  move('muzzle',-10*turn,0);
-  set('muzzle','opacity',1-ease(3.25,3.9));
-  set('profile','opacity',1-ease(3.25,3.9));
-  set('scratch','opacity',Math.min(lift*6,1));
-  set('near-hind','opacity',1-lift);
-  const px = 14+lift*6+12*Math.sin(lift*Math.PI);
-  const py = -3-50*lift+rub*4;
-  const path = `M10 -10Q${17+23*lift} ${-3-15*lift} ${px} ${py}`;
-  set('shin','d',path);
-  set('ankle','d',path);
-  move('paw',px,py,-30);
+  // The brush trails the pelvis and settles on the sand after the hips.
+  const sweep = ease(4.4,5.42);
+  move('brush',hip-9*side,rump-4+7*sweep,
+    -28+32*sweep+walk*4*Math.sin(phase-.8)-4*Math.sin(Math.PI*sweep));
+  move('ruff',shoulder+4*side,chest-6,-side*18+tilt*4);
+  // Look toward the horizon before rotating the shoulders.
+  const glance = ease(2.55,3.87);
+  const headSide = Math.cos(glance*Math.PI/2);
+  const sniff = ease(.8,1.45)-ease(1.5,2.38);
+  const hx = shoulder+10*headSide+tilt*5;
+  const hy = chest-16+tilt*2+walk*.65*Math.sin(phase*2-.4)+sniff*3;
+  const angle = headSide*(4+sniff*11)+tilt*15+rub*1.8;
+  move('head',hx,hy,angle);
+  const twitch = ease(5.48,5.6)-ease(5.6,5.88);
+  move('near-ear',-14*headSide,0,-headSide*18+rub*6+tilt*5);
+  move('far-ear',20*headSide,-5*Math.sin(glance*Math.PI),headSide*10-12*twitch);
+  move('muzzle',-16*glance,0);
+  set('muzzle','opacity',1-ease(3.28,3.65));
+  set('profile','opacity',1-ease(3.24,3.48));
+  move('profile',4*glance,0);
+  // Fold the right hind leg out, then rub just below the tilted ear.
+  const radians = angle*Math.PI/180;
+  const targetX = hx+13*Math.cos(radians)+4*Math.sin(radians);
+  const targetY = hy+13*Math.sin(radians)-4*Math.cos(radians);
+  const arc = Math.sin(lift*Math.PI);
+  const px = mix(12,targetX,lift)+13*arc+1.4*rub;
+  const py = mix(-1,targetY,lift)+rub*3.3;
+  const jointX = 13+15*lift+6*arc;
+  const jointY = -6-18*lift+rub*1.5;
+  set('scratch','opacity',Math.min(lift*8,1));
+  set('near-hind','opacity',1-Math.min(lift*8,1));
+  set('shin','d',`M${hip+9} -10Q${jointX+3} ${jointY+9} ${jointX} ${jointY}`);
+  set('ankle','d',`M${jointX} ${jointY}Q${jointX-1} ${py+10} ${px} ${py}`);
+  move('paw',px,py,-25+rub*12);
 }
 let gaitFrame;
 function syncGaits() {
