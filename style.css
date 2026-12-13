@@ -254,8 +254,26 @@ small{font-size:.9375rem}
 details{margin-top:1rem}
 summary,.policies a,footer a,.legal a,.posts a{text-decoration:underline;text-underline-offset:3px;color:#104e88}
 summary{cursor:pointer;font-weight:bold;padding:9px 0}
-dt{font-weight:800;margin-top:1em}
-dd{margin:0}
+.column-key{font-size:1rem;color:#354558;margin-top:1rem}
+.metrics{width:100%;margin-top:1rem;border-collapse:collapse;font-size:1rem;font-variant-numeric:tabular-nums}
+.metrics caption{text-align:left;font-weight:700;margin-bottom:.6rem}
+.metrics th,.metrics td{padding:.65rem .45rem;text-align:right;border-bottom:1px solid #d6e0ea}
+.metrics th:first-child{text-align:left;max-width:12rem}
+.metrics thead{background:#edf4fa}
+.metrics .prior{display:block;color:#49596b;font-size:.9375rem}
+.metrics .carrier{display:none}
+@media(max-width:65rem){
+ .metrics,.metrics tbody,.metrics tr,.metrics th{display:block}
+ .metrics caption{display:block}
+ .metrics thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .metrics th:first-child{max-width:none;background:#edf4fa}
+ .metrics td{display:grid;grid-template-columns:1fr 1.4fr;align-items:center}
+ .metrics .carrier{display:block;text-align:left;font-weight:600;grid-row:span 2}
+}
+@media(max-width:27rem){
+ .intro .actions{gap:9px}
+ .intro .key{padding:.65em .65em;min-width:0}
+}
 details p{margin-top:.75rem}
 footer{background:#ffe066}
 footer>svg{background:var(--sand)}
