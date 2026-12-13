@@ -268,6 +268,8 @@ footer p{margin-top:1.5vw;font-size:15px}
 body{font-size:1.0625rem;line-height:1.55;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #142648;outline-offset:4px;box-shadow:0 0 0 6px white}
 [tabindex="-1"]:focus{outline:3px solid #142648;outline-offset:-3px}
+footer#contact:focus{outline:none;box-shadow:none}
+footer#contact:focus-visible .brand{outline:3px solid #142648;outline-offset:4px}
 .skip{position:fixed;z-index:10;top:8px;left:8px;padding:12px;background:white;transform:translateY(-160%)}
 .skip:focus{transform:none}
 nav.scrolled:not(.sand):not(.open){background:#a5d8fff5}
