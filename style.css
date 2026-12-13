@@ -18,7 +18,7 @@ header{position:relative;aspect-ratio:1200/640;background:linear-gradient(#a5d8f
 header>svg,footer>svg{width:100%;display:block}
 .intro{position:absolute;top:24%;left:5%;width:45%;font-size:2.6vw}
 h1{font-size:10vw;letter-spacing:-.06em;line-height:1.12;font-weight:900}
-.intro p{line-height:1.24;font-weight:650;margin:.35em 0 1em;max-width:17em}
+.intro p{line-height:1.35;font-weight:400;font-size:.88em;margin:.35em 0 1em;max-width:17em}
 .key{display:inline-block;text-align:center;background:var(--blue);color:white;border:1px solid #1864ab;box-shadow:0 5px #1864ab,0 9px 10px #37475a26;border-radius:14px;padding:.56em 1.35em;font-size:18px;font-weight:800;min-width:6.5em}
 .key.light{color:#1864ab;background:white;border-color:#d5dfe8;box-shadow:0 5px #ced4da,0 9px 10px #37475a22}
 .intro .key{font-size:clamp(15px,1.65vw,28px)}
