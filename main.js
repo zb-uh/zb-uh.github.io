@@ -86,7 +86,14 @@ const runners = [...document.querySelectorAll('.runner')].map(runner => {
 const coyote = document.getElementById('coyote');
 const parts = Object.fromEntries([...coyote.querySelectorAll('[id]')].map(node => [node.id,node]));
 let elapsed = 0;
-function poseCoyote(t) {
+const scentPause = 2;
+const coyoteDuration = 9 + scentPause;
+function poseCoyote(seconds) {
+  // Ease the stride clock to a stop while the nose keeps investigating.
+  const slow = Math.max(0,Math.min(.4,seconds-1.36));
+  const resume = Math.max(0,Math.min(.4,seconds-1.36-scentPause));
+  const t = Math.min(seconds,1.36)+slow-slow*slow/.8+resume*resume/.8
+    +Math.max(0,seconds-1.76-scentPause);
   const ease = (a,b) => {
     const u = Math.min(1,Math.max(0,(t-a)/(b-a)));
     return u*u*(3-2*u);
@@ -110,6 +117,10 @@ function poseCoyote(t) {
   const {side,away} = center;
   const turn = 1-side;
   const walk = 1-ease(3.7,4.56);
+  const searching = 1-ramp(3.25,4.23,seconds);
+  const stopped = (slow-resume)/.4;
+  const sniff = Math.sin(seconds*13.3)*.65+Math.sin(seconds*8.4)*.35;
+  const follow = Math.sin(seconds*4.3)*searching;
   const sit = ease(4.36,5.19);
   const settle = Math.sin(sit*Math.PI);
   const lift = ease(6.26,6.86)-ease(7.88,8.43);
@@ -119,9 +130,9 @@ function poseCoyote(t) {
   const phase = t/stride*2*Math.PI;
   const roll = Math.sin(phase)*walk;
   const hip = -19*side+away*roll-2.5*tilt;
-  const shoulder = 17*side-away*roll-2*tilt;
+  const shoulder = 17*side-away*roll-2*tilt+searching*2+follow;
   const rump = -32+20*sit+walk*Math.cos(phase*2)*1.25+settle*2;
-  const chest = -34-3*sit-walk*Math.cos(phase*2-.5)*.95+settle*2+tilt*1.8;
+  const chest = -34-3*sit-walk*Math.cos(phase*2-.5)*.95+settle*2+tilt*1.8+searching*4;
   coyote.setAttribute('transform',`translate(${center.x} ${center.y})`);
   set('shade','rx',34-12*turn);
   // Each paw holds a fixed sand coordinate for 62% of its stride.
@@ -139,7 +150,7 @@ function poseCoyote(t) {
         f.y+(lateral*f.side-along*f.away)*.19-3];
     }
     const start = print(mid), end = print(mid+stride);
-    const rise = Math.sin(swing*Math.PI)*walk;
+    const rise = Math.sin(swing*Math.PI)*walk*(1-stopped);
     const foot = mix(start[0],end[0],smooth(swing))-center.x;
     const sole = mix(start[1],end[1],smooth(swing))-center.y-5*rise;
     const x = (front?shoulder:hip)+lateral*.72*away;
@@ -176,19 +187,19 @@ function poseCoyote(t) {
   const sweep = ease(4.4,5.42);
   move('brush',hip-9*side,rump-4+7*sweep,
     -28+32*sweep+walk*4*Math.sin(phase-.8)-4*Math.sin(Math.PI*sweep));
-  move('ruff',shoulder+4*side,chest-6,-side*18+tilt*4);
+  move('ruff',shoulder+4*side+9*searching,chest-6+8*searching,-side*18+tilt*4+searching*56);
   // Look toward the horizon before rotating the shoulders.
   const glance = ease(2.55,3.87);
   const headSide = Math.cos(glance*Math.PI/2);
-  const sniff = ease(.8,1.45)-ease(1.5,2.38);
   const gaze = ease(4.65,5.5)-ease(6,6.6)+ease(8.35,9);
-  const hx = shoulder+10*headSide+tilt*5+gaze*2;
-  const hy = chest-16+tilt*2+walk*.65*Math.sin(phase*2-.4)+sniff*3-gaze*2;
-  const angle = headSide*(4+sniff*11)+tilt*15+rub*1.8-gaze*5;
+  const hx = shoulder+10*headSide+tilt*5+gaze*2+searching*12+follow*(2+3*stopped);
+  const hy = mix(chest-16+tilt*2+walk*.65*Math.sin(phase*2-.4)-gaze*2,
+    -28+stopped+sniff*1.25,searching);
+  const angle = headSide*4+tilt*15+rub*1.8-gaze*5+searching*(48+sniff*3);
   move('head',hx,hy,angle);
   const twitch = ease(5.48,5.6)-ease(5.6,5.88);
-  move('near-ear',-14*headSide,0,-headSide*18+rub*6+tilt*5);
-  move('far-ear',20*headSide,-5*Math.sin(glance*Math.PI),headSide*10-12*twitch);
+  move('near-ear',-14*headSide,0,-headSide*18+rub*6+tilt*5-32*searching);
+  move('far-ear',20*headSide,-5*Math.sin(glance*Math.PI),headSide*10-12*twitch-40*searching);
   move('muzzle',-16*glance,0);
   set('muzzle','opacity',1-ease(3.28,3.65));
   set('profile','opacity',1-ease(3.24,3.48));
@@ -212,7 +223,7 @@ let gaitFrame;
 function syncGaits() {
   cancelAnimationFrame(gaitFrame);
   if (reduced.matches) {
-    poseCoyote(9);
+    poseCoyote(coyoteDuration);
     runners.forEach(item => item.pose());
     return;
   }
@@ -223,7 +234,7 @@ function syncGaits() {
   const showCoyote = !dunes.closest('.paused') && dunes.closest('.seen');
   let last = performance.now();
   function tick(now) {
-    if (showCoyote && elapsed < 9) {
+    if (showCoyote && elapsed < coyoteDuration) {
       elapsed += Math.min(.08,(now-last)/1000);
       poseCoyote(elapsed);
     }
