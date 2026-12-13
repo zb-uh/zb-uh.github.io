@@ -26,9 +26,9 @@ h1{font-size:7.5vw;letter-spacing:-.06em;line-height:1.12;font-weight:900}
 .mascot svg{width:100%;overflow:visible}
 h2,small{text-transform:uppercase;letter-spacing:.08em;font-size:17px;font-weight:850}
 h2{margin-bottom:22px}
-#work{margin:4.6vw auto 110px}
+#work{margin:max(70px,4.6vw) auto 110px}
 .project{position:relative}
-.peek{width:86px;position:absolute;right:3%;bottom:100%;z-index:1;pointer-events:none}
+.peek{width:130px;position:absolute;right:2%;bottom:100%;z-index:1;pointer-events:none}
 article{background:white;border:1px solid #e9ecef;border-radius:26px;box-shadow:0 6px 1px #80521b18,0 14px 23px #80521b19;padding:clamp(15px,2.5vw,30px);position:relative}
 .frame{overflow:hidden;border:1px solid #dee2e6;border-radius:16px}
 .bar{display:flex;align-items:center;gap:8px;background:#f1f3f5;padding:9px 16px;font-size:15px;color:#495057}
@@ -81,8 +81,9 @@ footer p{margin-top:1.5vw;font-size:15px}
  .intro p{max-width:11.5em;margin:1em 0 1.4em}
  .intro .key{font-size:4.2vw;min-width:6em}
  .actions{gap:12px}
- .peek{width:66px;right:1%}
- #work{margin-top:40px}
+ .peek{width:96px;right:14px}
+ #work{margin-top:46px}
+ #work h2{max-width:calc(100% - 110px)}
  h2{font-size:15px}
  .screens{display:block}
  .bar{font-size:12px;padding:7px}
@@ -120,6 +121,9 @@ footer p{margin-top:1.5vw;font-size:15px}
 @media(max-width:375px){
  .ridge-plants>g:not(:first-child){display:none}
 }
+@property --silk-length{syntax:"<number>";inherits:true;initial-value:1}
+.silk{transform-origin:1090px 697px;transform:scaleY(var(--silk-length))}
+.hanging{transform:translateY(calc((var(--silk-length) - 1) * 20px))}
 @property --pace{syntax:"<number>";inherits:true;initial-value:0}
 @media(prefers-reduced-motion:no-preference){
  .ant{animation:forage var(--crossing) linear calc(var(--phase) * var(--crossing)) infinite}
@@ -255,8 +259,8 @@ footer p{margin-top:1.5vw;font-size:15px}
  @keyframes flyby{0%{transform:translate(-190px,20px)}41%,100%{transform:translate(450px,-47px)}}
  @keyframes glide{to{transform:translate(-120px,16px)}}
  @keyframes flap{0%,15%,100%{transform:scaleY(1)}7%{transform:scaleY(.6)}}
- @keyframes drop{from{transform:translateY(-50px);opacity:0}}
- @keyframes bob{to{transform:translateY(-5px)}}
+ @keyframes drop{from{--silk-length:.12}}
+ @keyframes bob{to{--silk-length:.77}}
  @keyframes wiggle{25%{transform:rotate(2deg)}75%{transform:rotate(8deg)}}
 }
 
