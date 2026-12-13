@@ -100,12 +100,26 @@ footer p{margin-top:1.5vw;font-size:15px}
  footer .wrap{bottom:5%}
  footer>svg{width:900px;margin-left:calc(100% - 900px)}
 }
+.ant-trail{position:absolute;inset:auto 0 1px;height:24px;pointer-events:none;--crossing:38s}
+.ant{position:absolute;inset:0;transform:translateX(var(--at));line-height:0}
+.ant svg{position:absolute;bottom:0;width:clamp(17px,1.6vw,24px);height:auto}
+@media(max-width:700px){
+ .ant-trail{--crossing:19s}
+ .ant:nth-child(odd):not(:nth-child(5)){display:none}
+}
 .fly,.tongue{opacity:0}
 .desert{--span:1200px}
 .desert .runner{transform:translateX(calc(-.75 * var(--span)))}
 .lookout{transform:translateX(calc(-.41 * var(--span,1200px)))}
 @property --pace{syntax:"<number>";inherits:true;initial-value:0}
 @media(prefers-reduced-motion:no-preference){
+ .ant{animation:forage var(--crossing) linear calc(var(--phase) * var(--crossing)) infinite}
+ .tripod{transform-origin:11px 18px;animation:step-ant .13s ease-in-out var(--beat) infinite alternate}
+ .tripod.other{animation-direction:alternate-reverse}
+ .ant-body{animation:carry .13s ease-in-out var(--beat) infinite alternate}
+ @keyframes forage{from{transform:translateX(-25px)}to{transform:translateX(100%)}}
+ @keyframes step-ant{from{transform:skewX(-19deg)}to{transform:skewX(19deg) translateY(-.6px)}}
+ @keyframes carry{to{transform:translateY(-.55px)}}
  /* Each sprint ends with a still pose. Reset only when fully outside the SVG. */
  .runner{animation:cross-dune 18s ease-in-out infinite,pace 18s linear infinite}
  .phone .runner{animation-name:cross-sand,pace}
