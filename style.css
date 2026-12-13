@@ -103,12 +103,11 @@ footer p{margin-top:1.5vw;font-size:15px}
 .fly,.tongue{opacity:0}
 .desert .runner{--span:1200px;transform:translateX(calc(-.75 * var(--span)))}
 @property --pace{syntax:"<number>";inherits:true;initial-value:0}
-@property --swing{syntax:"<number>";inherits:true;initial-value:0}
 @media(prefers-reduced-motion:no-preference){
  /* Each sprint ends with a still pose. Reset only when fully outside the SVG. */
- .runner{animation:cross-dune 18s ease-in-out infinite,pace 18s linear infinite,stride .115s ease-in-out infinite alternate}
- .phone .runner{animation-name:cross-sand,pace,stride}
- .desert .runner{animation:footer-run 21s -1.9s ease-in-out infinite,pace 21s -1.9s linear infinite,stride .13s ease-in-out infinite alternate}
+ .runner{animation:cross-dune 18s ease-in-out infinite,pace 18s linear infinite}
+ .phone .runner{animation-name:cross-sand,pace}
+ .desert .runner{animation:footer-run 21s -1.9s ease-in-out infinite,pace 21s -1.9s linear infinite}
  .desert .fly,.desert .tongue{animation-duration:21s;animation-delay:-1.9s}
  @keyframes footer-run{
    0%,10%,100%{transform:translate(calc(-.75 * var(--span)),0)}
@@ -141,10 +140,6 @@ footer p{margin-top:1.5vw;font-size:15px}
    28.5%,28.8%{opacity:1;transform:scale(1)}
    29.9%{opacity:1;transform:scale(.083)}
  }
- .runner .step{transform:rotate(calc(var(--pace) * var(--swing) * 24deg))}
- .runner .reverse{transform:rotate(calc(var(--pace) * var(--swing) * -24deg))}
- .runner .tail{animation:none;transform:rotate(calc(var(--pace) * var(--swing) * 7deg))}
- @keyframes stride{from{--swing:-1}to{--swing:1}}
  @keyframes pace{
    0%,10%,20%,32%,44%,53%,65%,69%,79%,90%,100%{--pace:0}
    11%,19%,33%,43%,54%,64%,70%,78%,91%,99%{--pace:1}
@@ -171,7 +166,7 @@ footer p{margin-top:1.5vw;font-size:15px}
  }
  html{scroll-behavior:smooth}
  .paused *{animation-play-state:paused!important}
- .glow,.rays,.wings,.tail{transform-box:fill-box;transform-origin:center}
+ .glow,.rays,.wings{transform-box:fill-box;transform-origin:center}
  .glow{filter:blur(9px);animation:breathe 6s ease-in-out infinite alternate}
  .rays{animation:spin 120s linear infinite}
  .mascot{animation:arrive 1.2s ease-out}
@@ -189,7 +184,6 @@ footer p{margin-top:1.5vw;font-size:15px}
  .phone .jet{animation-name:flyby}
  .birds{animation:glide 40s linear infinite alternate}
  .wings{animation:flap 4s infinite}
- .tail{transform-origin:right center;animation:flick 8s infinite}
  .seen .peek{animation:drop .8s ease-out,bob 4s .8s infinite alternate}
  .key,.project article,.screens,.posts article{transition:transform .3s,box-shadow .3s}
  .key:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 3px #0002);text-decoration:none}
@@ -198,7 +192,7 @@ footer p{margin-top:1.5vw;font-size:15px}
  .project:hover .screens{transform:scale(1.02)}
  .posts article:hover{transform:translateY(-4px)}
  .posts article:hover .stamp{animation:wiggle .4s}
- @media(max-width:700px){.birds,.tail{animation:none}}
+ @media(max-width:700px){.birds{animation:none}}
  @keyframes breathe{from{opacity:.35}to{opacity:.55;transform:scale(1.06)}}
  @keyframes spin{to{transform:rotate(360deg)}}
  @keyframes arrive{from{transform:translate(-210%,-120%);opacity:0}}
@@ -213,7 +207,6 @@ footer p{margin-top:1.5vw;font-size:15px}
  @keyframes flyby{0%{transform:translate(-190px,20px)}41%,100%{transform:translate(450px,-47px)}}
  @keyframes glide{to{transform:translate(-120px,16px)}}
  @keyframes flap{0%,15%,100%{transform:scaleY(1)}7%{transform:scaleY(.6)}}
- @keyframes flick{90%{transform:none}94%{transform:rotate(8deg)}97%{transform:rotate(-8deg)}}
  @keyframes drop{from{transform:translateY(-50px);opacity:0}}
  @keyframes bob{to{transform:translateY(-5px)}}
  @keyframes wiggle{25%{transform:rotate(2deg)}75%{transform:rotate(8deg)}}
@@ -225,12 +218,15 @@ body{font-size:1.0625rem;line-height:1.55;overflow-wrap:anywhere}
 [tabindex="-1"]:focus{outline:3px solid #142648;outline-offset:-3px}
 .skip{position:fixed;z-index:10;top:8px;left:8px;padding:12px;background:white;transform:translateY(-160%)}
 .skip:focus{transform:none}
-nav{background:#a5d8ffe6}
+nav.scrolled:not(.sand):not(.open){background:#a5d8fff5}
 nav .wrap{min-height:64px;height:auto;flex-wrap:wrap;gap:8px}
 #links{font-size:1.125rem}
 .menu,.motion{min-height:44px;min-width:44px}
 .motion{font-size:1rem;border:2px solid;border-radius:25px;padding:4px 14px;font-weight:700}
 .motion[hidden]{display:none}
+@media(max-width:700px){
+ nav .motion{margin-right:auto}
+}
 body.still .scene *,body.still .scene *::before{animation-play-state:paused!important;transition:none!important}
 body.still .project:hover article,body.still .project:hover .screens{transform:none}
 body.still .mascot,body.still .peek{animation:none!important}
@@ -294,7 +290,7 @@ footer p{margin:.8rem 0}
  header{min-height:143.6vw;padding: max(5rem,27vw) 0 37vw}
  .intro{font-size:max(1rem,5.2vw);width:88%;left:6%}
  .intro p{max-width:62%}
- .mascot{top:max(4.5rem,29vw)}
+ .mascot{top:max(4.5rem,34vw)}
  .intro .key{font-size:1rem;min-width:5em;padding:.65em 1em}
  .posts h3{font-size:1.35rem}
  .posts small{margin-right:18%}
