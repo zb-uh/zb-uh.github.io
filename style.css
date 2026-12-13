@@ -17,7 +17,7 @@ nav a,.brand{color:var(--ink)}
 header{position:relative;aspect-ratio:1200/640;background:linear-gradient(#a5d8ff,#d0ebff);overflow:hidden}
 header>svg,footer>svg{width:100%;display:block}
 .intro{position:absolute;top:24%;left:5%;width:45%;font-size:2.6vw}
-h1{font-size:10vw;letter-spacing:-.06em;line-height:1.12;font-weight:900}
+h1{font-size:7.5vw;letter-spacing:-.06em;line-height:1.12;font-weight:900}
 .intro p{line-height:1.35;font-weight:400;font-size:.88em;margin:.35em 0 1em;max-width:17em}
 .key{display:inline-block;text-align:center;background:var(--blue);color:white;border:1px solid #1864ab;box-shadow:0 5px #1864ab,0 9px 10px #37475a26;border-radius:14px;padding:.56em 1.35em;font-size:18px;font-weight:800;min-width:6.5em}
 .key.light{color:#1864ab;background:white;border-color:#d5dfe8;box-shadow:0 5px #ced4da,0 9px 10px #37475a22}
@@ -75,7 +75,7 @@ footer p{margin-top:1.5vw;font-size:15px}
  nav.open #links{display:flex;position:absolute;top:100%;left:0;width:100%;background:var(--sand);padding:12px 6%;justify-content:space-between;gap:5px}
  header{aspect-ratio:390/560}
  .intro{top:19%;left:6%;width:76%;font-size:5.2vw}
- h1{font-size:21vw}
+ h1{font-size:16vw}
  .intro p{margin:1.25em 0 1.8em;max-width:13em}
  .mascot{width:32%;left:59%;top:20%}
  .intro p{max-width:11.5em;margin:1em 0 1.4em}
