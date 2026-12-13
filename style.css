@@ -1,0 +1,295 @@
+﻿*{box-sizing:border-box}
+:root{--sand:#fff3bf;--blue:#1971c2;--ink:#1e1e1e;scroll-padding-top:78px}
+body{margin:0;background:var(--sand);font:500 17px/1.45 Nunito,sans-serif;color:var(--ink)}
+h1,h2,h3,p,ul{margin:0}
+a{color:#1864ab;font-weight:750;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+.wrap{width:min(93%,1120px);margin:auto}
+nav{position:fixed;top:0;width:100%;z-index:5}
+nav.sand,nav.open{background:var(--sand);box-shadow:0 3px 12px #623c171a}
+nav .wrap,#links,.actions,h3,footer .wrap div{display:flex;align-items:center;gap:18px}
+nav .wrap{height:76px;justify-content:space-between}
+nav a,.brand{color:var(--ink)}
+.brand{font-size:31px;font-weight:900;letter-spacing:-1px}
+#links{gap:38px;font-size:19px}
+.phone,.menu{display:none}
+header{position:relative;aspect-ratio:1200/640;background:linear-gradient(#a5d8ff,#d0ebff);overflow:hidden}
+header>svg,footer>svg{width:100%;display:block}
+.intro{position:absolute;top:24%;left:5%;width:45%;font-size:2.6vw}
+h1{font-size:10vw;letter-spacing:-.06em;line-height:1.12;font-weight:900}
+.intro p{line-height:1.24;font-weight:650;margin:.35em 0 1em;max-width:17em}
+.key{display:inline-block;text-align:center;background:var(--blue);color:white;border:1px solid #1864ab;box-shadow:0 5px #1864ab,0 9px 10px #37475a26;border-radius:14px;padding:.56em 1.35em;font-size:18px;font-weight:800;min-width:6.5em}
+.key.light{color:#1864ab;background:white;border-color:#d5dfe8;box-shadow:0 5px #ced4da,0 9px 10px #37475a22}
+.intro .key{font-size:clamp(15px,1.65vw,28px)}
+.mascot{position:absolute;z-index:1;width:17.5%;left:61.67%;top:10.94%;line-height:0}
+.mascot svg{width:100%;overflow:visible}
+h2,small{text-transform:uppercase;letter-spacing:.08em;font-size:17px;font-weight:850}
+h2{margin-bottom:22px}
+#work{margin:4.6vw auto 110px}
+.project{position:relative}
+.peek{width:86px;position:absolute;right:3%;bottom:100%;z-index:1;pointer-events:none}
+article{background:white;border:1px solid #e9ecef;border-radius:26px;box-shadow:0 6px 1px #80521b18,0 14px 23px #80521b19;padding:clamp(15px,2.5vw,30px);position:relative}
+.frame{overflow:hidden;border:1px solid #dee2e6;border-radius:16px}
+.bar{display:flex;align-items:center;gap:8px;background:#f1f3f5;padding:9px 16px;font-size:15px;color:#495057}
+i{width:13px;height:13px;border-radius:50%;background:#ff8787}
+i+i{background:#ffd43b}
+i+i+i{background:#69db7c;margin-right:18px}
+.screens{display:grid;grid-template-columns:23% 1fr;gap:8px}
+img{display:block;width:100%}
+img:first-child{grid-row:span 2}
+.details{display:grid;grid-template-columns:44% 1fr;gap:8px 18px;margin-top:30px}
+.details h3{font-size:clamp(36px,4vw,50px);letter-spacing:-.04em}
+.details svg{width:1.75em}
+.details span{border-bottom:2px solid #74c0fc;border-radius:30%}
+strong{font-size:22px}
+.details p{font-size:15px;color:#495057}
+ul{grid-column:2;grid-row:1/3;padding-left:20px;align-self:center}
+li{margin-bottom:5px}
+.details .actions{grid-column:2;grid-row:3;margin-bottom:8px}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.posts article{outline:2px dashed #ffc078;outline-offset:-11px}
+small{font-size:13px;display:block;margin-right:74px}
+.posts h3{font-size:27px;line-height:1.18;max-width:80%;margin:8px 0 12px}
+.posts p{font-size:16px;margin:4px 0}
+.posts a{display:inline-block;margin-top:16px;font-size:19px}
+.stamp{position:absolute;right:24px;top:25px;width:14%;transform:rotate(5deg)}
+.empty{display:grid;place-items:center;border-radius:24px;border:2px dashed #d7b55d;color:#76591f}
+footer{position:relative;margin-top:16px;overflow:hidden;background:linear-gradient(transparent 60%,#ffe066 60%)}
+footer .wrap{position:absolute;bottom:10%;left:0;right:0}
+footer p{margin-top:1.5vw;font-size:15px}
+@media(max-width:950px){
+ .details{display:flex;flex-direction:column}
+ .details p{order:5;margin-top:14px}
+ .posts{grid-template-columns:1fr}
+ .empty{min-height:100px}
+ #work{margin-bottom:65px}
+ footer>svg{width:1050px;margin-left:calc(100% - 1050px)}
+}
+@media(max-width:700px){
+ .wrap{width:88%}
+ .desktop,#links,.empty,img:first-child{display:none}
+ .phone,.menu{display:block}
+ nav .wrap{height:62px}
+ .menu,.brand{font-size:24px}
+ nav.open #links{display:flex;position:absolute;top:100%;left:0;width:100%;background:var(--sand);padding:12px 6%;justify-content:space-between;gap:5px}
+ header{aspect-ratio:390/560}
+ .intro{top:19%;left:6%;width:76%;font-size:5.2vw}
+ h1{font-size:21vw}
+ .intro p{margin:1.25em 0 1.8em;max-width:13em}
+ .mascot{width:32%;left:59%;top:20%}
+ .intro p{max-width:11.5em;margin:1em 0 1.4em}
+ .intro .key{font-size:4.2vw;min-width:6em}
+ .actions{gap:12px}
+ .peek{width:66px;right:1%}
+ #work{margin-top:40px}
+ h2{font-size:15px}
+ .screens{display:block}
+ .bar{font-size:12px;padding:7px}
+ i{width:9px;height:9px}
+ .details{margin-top:16px;font-size:15px}
+ .details .actions{flex-direction:column;align-items:stretch;gap:17px}
+ .details h3{font-size:9vw}
+ .details p{font-size:13px}
+ article{border-radius:19px}
+ .posts article{padding:22px}
+ .posts h3{font-size:21px;max-width:96%}
+ small{font-size:11px}
+ footer .wrap div{gap:7px;font-size:14px;flex-wrap:wrap}
+ footer p{font-size:12px}
+ footer .wrap{bottom:5%}
+ footer>svg{width:900px;margin-left:calc(100% - 900px)}
+}
+.fly,.tongue{opacity:0}
+.desert .runner{--span:1200px;transform:translateX(calc(-.75 * var(--span)))}
+@property --pace{syntax:"<number>";inherits:true;initial-value:0}
+@property --swing{syntax:"<number>";inherits:true;initial-value:0}
+@media(prefers-reduced-motion:no-preference){
+ /* Each sprint ends with a still pose. Reset only when fully outside the SVG. */
+ .runner{animation:cross-dune 18s ease-in-out infinite,pace 18s linear infinite,stride .115s ease-in-out infinite alternate}
+ .phone .runner{animation-name:cross-sand,pace,stride}
+ .desert .runner{animation:footer-run 21s -1.9s ease-in-out infinite,pace 21s -1.9s linear infinite,stride .13s ease-in-out infinite alternate}
+ .desert .fly,.desert .tongue{animation-duration:21s;animation-delay:-1.9s}
+ @keyframes footer-run{
+   0%,10%,100%{transform:translate(calc(-.75 * var(--span)),0)}
+   20%,32%{transform:translate(calc(-.53 * var(--span)),12px)}
+   44%,53%{transform:translate(calc(-.23 * var(--span)),-6px)}
+   65%,67%{transform:translate(50px,5px);opacity:1}
+   67.1%{transform:translate(50px,5px);opacity:0}
+   68%{transform:translate(calc(-1 * var(--span) - 50px),10px);opacity:0}
+   69%{transform:translate(calc(-1 * var(--span) - 50px),10px);opacity:1}
+   79%,90%{transform:translate(calc(-.88 * var(--span)),7px)}
+ }
+ /* The fly meets the tongue tip during the first rest, then follows it back. */
+ .fly{animation:catch-fly 18s linear infinite}
+ .fly-wings{animation:buzz .08s ease-in-out infinite alternate}
+ .tongue{transform-origin:0 0;animation:lick 18s linear infinite}
+ @keyframes buzz{to{transform:scaleY(.35)}}
+ @keyframes catch-fly{
+   0%,20%{opacity:0;transform:translate(96px,-48px)}
+   21.5%{opacity:1;transform:translate(62px,-32px)}
+   23%{transform:translate(34px,-40px)}
+   24.5%{transform:translate(52px,-26px)}
+   26%{transform:translate(27px,-25px)}
+   27.5%{transform:translate(30px,-14px)}
+   28.5%,28.8%{opacity:1;transform:translate(22px,-12px)}
+   30%,100%{opacity:0;transform:translate(0,0) scale(.2)}
+ }
+ @keyframes lick{
+   0%,27.5%,30%,100%{opacity:0;transform:scale(0)}
+   27.6%{opacity:1;transform:scale(.1)}
+   28.5%,28.8%{opacity:1;transform:scale(1)}
+   29.9%{opacity:1;transform:scale(.083)}
+ }
+ .runner .step{transform:rotate(calc(var(--pace) * var(--swing) * 24deg))}
+ .runner .reverse{transform:rotate(calc(var(--pace) * var(--swing) * -24deg))}
+ .runner .tail{animation:none;transform:rotate(calc(var(--pace) * var(--swing) * 7deg))}
+ @keyframes stride{from{--swing:-1}to{--swing:1}}
+ @keyframes pace{
+   0%,10%,20%,32%,44%,53%,65%,69%,79%,90%,100%{--pace:0}
+   11%,19%,33%,43%,54%,64%,70%,78%,91%,99%{--pace:1}
+ }
+ @keyframes cross-dune{
+   0%,10%,100%{transform:translate(0,0)}
+   20%,32%{transform:translate(230px,33px)}
+   44%,53%{transform:translate(532px,41px)}
+   65%,67%{transform:translate(870px,33px);opacity:1}
+   67.1%{transform:translate(870px,33px);opacity:0}
+   68%{transform:translate(-480px,37px);opacity:0}
+   69%{transform:translate(-480px,37px);opacity:1}
+   79%,90%{transform:translate(-233px,23px)}
+ }
+ @keyframes cross-sand{
+   0%,10%,100%{transform:translate(0,0)}
+   20%,32%{transform:translate(78px,-8px)}
+   44%,53%{transform:translate(164px,20px)}
+   65%,67%{transform:translate(305px,27px);opacity:1}
+   67.1%{transform:translate(305px,27px);opacity:0}
+   68%{transform:translate(-175px,29px);opacity:0}
+   69%{transform:translate(-175px,29px);opacity:1}
+   79%,90%{transform:translate(-90px,12px)}
+ }
+ html{scroll-behavior:smooth}
+ .paused *{animation-play-state:paused!important}
+ .glow,.rays,.wings,.tail{transform-box:fill-box;transform-origin:center}
+ .glow{filter:blur(9px);animation:breathe 6s ease-in-out infinite alternate}
+ .rays{animation:spin 120s linear infinite}
+ .mascot{animation:arrive 1.2s ease-out}
+ .float,.sail{transform-origin:845px 90px}
+ .float{animation:float 7s 1.2s ease-in-out infinite}
+ .sail{animation:billow 3.5s 1.45s ease-in-out infinite alternate}
+ .thread{transform-box:fill-box;transform-origin:right bottom;animation:flutter 1.8s ease-in-out infinite alternate}
+ .leg{animation:paddle 2.4s ease-in-out alternate infinite}
+ .leg:nth-child(even){animation-direction:alternate-reverse}
+ .wave .front{animation:wave .4s ease-in-out 2!important}
+ .bag{transform-origin:882px 278px;animation:swing 7s .4s infinite}
+ .cloud{animation:drift 90s -38s linear infinite}
+ .slow{animation:drift 120s -47s linear infinite}
+ .jet{animation:flight 34s -4s linear infinite}
+ .phone .jet{animation-name:flyby}
+ .birds{animation:glide 40s linear infinite alternate}
+ .wings{animation:flap 4s infinite}
+ .tail{transform-origin:right center;animation:flick 8s infinite}
+ .seen .peek{animation:drop .8s ease-out,bob 4s .8s infinite alternate}
+ .key,.project article,.screens,.posts article{transition:transform .3s,box-shadow .3s}
+ .key:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 3px #0002);text-decoration:none}
+ .key:active{transform:translateY(5px);box-shadow:none}
+ .project:hover article{transform:rotate(-1deg)}
+ .project:hover .screens{transform:scale(1.02)}
+ .posts article:hover{transform:translateY(-4px)}
+ .posts article:hover .stamp{animation:wiggle .4s}
+ @media(max-width:700px){.birds,.tail{animation:none}}
+ @keyframes breathe{from{opacity:.35}to{opacity:.55;transform:scale(1.06)}}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ @keyframes arrive{from{transform:translate(-210%,-120%);opacity:0}}
+ @keyframes float{25%{transform:translate(6px,-8px) rotate(3deg)}50%{transform:translateY(8px)}75%{transform:translate(-6px,-8px) rotate(-3deg)}}
+ @keyframes billow{to{transform:scaleX(1.04)}}
+ @keyframes flutter{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+ @keyframes paddle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+ @keyframes swing{25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
+ @keyframes wave{25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+ @keyframes drift{from{transform:translateX(-750px)}to{transform:translateX(820px)}}
+ @keyframes flight{0%{transform:translate(-420px,44px)}41%,100%{transform:translate(1210px,-127px)}}
+ @keyframes flyby{0%{transform:translate(-190px,20px)}41%,100%{transform:translate(450px,-47px)}}
+ @keyframes glide{to{transform:translate(-120px,16px)}}
+ @keyframes flap{0%,15%,100%{transform:scaleY(1)}7%{transform:scaleY(.6)}}
+ @keyframes flick{90%{transform:none}94%{transform:rotate(8deg)}97%{transform:rotate(-8deg)}}
+ @keyframes drop{from{transform:translateY(-50px);opacity:0}}
+ @keyframes bob{to{transform:translateY(-5px)}}
+ @keyframes wiggle{25%{transform:rotate(2deg)}75%{transform:rotate(8deg)}}
+}
+
+/* Accessibility and policy layout */
+body{font-size:1.0625rem;line-height:1.55;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #142648;outline-offset:4px;box-shadow:0 0 0 6px white}
+[tabindex="-1"]:focus{outline:3px solid #142648;outline-offset:-3px}
+.skip{position:fixed;z-index:10;top:8px;left:8px;padding:12px;background:white;transform:translateY(-160%)}
+.skip:focus{transform:none}
+nav{background:#a5d8ffe6}
+nav .wrap{min-height:64px;height:auto;flex-wrap:wrap;gap:8px}
+#links{font-size:1.125rem}
+.menu,.motion{min-height:44px;min-width:44px}
+.motion{font-size:1rem;border:2px solid;border-radius:25px;padding:4px 14px;font-weight:700}
+.motion[hidden]{display:none}
+body.still .scene *,body.still .scene *::before{animation-play-state:paused!important;transition:none!important}
+body.still .project:hover article,body.still .project:hover .screens{transform:none}
+body.still .mascot,body.still .peek{animation:none!important}
+html:has(.still){scroll-behavior:auto}
+header{aspect-ratio:auto;min-height:53.34vw;padding:12.8vw 0 14vw}
+header>svg{position:absolute;bottom:0}
+.intro{position:relative;left:5%;font-size:max(1.15rem,2.6vw)}
+.intro .key,.key{font-size:max(1rem,min(1.65vw,1.25rem))}
+.actions,.policies{flex-wrap:wrap}
+.key{--blue:#155fa5;min-height:44px}
+h2{font-size:1.125rem}
+small,.bar,.details p,.posts p,footer p{font-size:1rem}
+.details{font-size:1.0625rem}
+.details h3,.posts h3{line-height:1.25}
+.details strong{font-size:1.375rem}
+.project-note{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid #ced9e3;color:#354558;font-size:1rem;line-height:1.6}
+.project-note h4{margin:0 0 .4rem;color:var(--ink);font-size:1.125rem}
+.project-note p+p{margin-top:.75rem}
+.posts h3{font-size:1.65rem}
+small{font-size:.9375rem}
+details{margin-top:1rem}
+summary,.policies a,footer a,.legal a,.posts a{text-decoration:underline;text-underline-offset:3px;color:#104e88}
+summary{cursor:pointer;font-weight:bold;padding:9px 0}
+dt{font-weight:800;margin-top:1em}
+dd{margin:0}
+details p{margin-top:.75rem}
+footer{background:#ffe066}
+footer>svg{background:var(--sand)}
+footer .wrap{position:static;padding:1rem 0 2rem}
+footer .wrap div{flex-wrap:wrap;font-size:1rem}
+footer .brand{color:#1e1e1e}
+footer p{margin:.8rem 0}
+.policies{display:flex;gap:1rem}
+.policies a{padding:6px 0}
+.legal main{max-width:68ch;margin:2rem auto 6rem}
+.legal h1{font-size:clamp(2rem,6vw,3.6rem);margin:1.5rem 0}
+.legal h2{font-size:1.8rem;letter-spacing:normal;text-transform:none;line-height:1.2}
+.legal section{background:white;border-radius:1.2rem;margin:2rem 0;padding:clamp(1rem,4vw,2rem)}
+.legal p{margin:1rem 0}
+.legal strong{font-size:inherit}
+.legal h3{font-size:1.25rem}
+@media(max-width:700px){
+ header{min-height:143.6vw;padding: max(5rem,27vw) 0 37vw}
+ .intro{font-size:max(1rem,5.2vw);width:88%;left:6%}
+ .intro p{max-width:62%}
+ .mascot{top:max(4.5rem,29vw)}
+ .intro .key{font-size:1rem;min-width:5em;padding:.65em 1em}
+ .posts h3{font-size:1.35rem}
+ .posts small{margin-right:18%}
+ .posts a{font-size:1rem}
+ .details h3{font-size:clamp(1.5rem,8vw,2.5rem)}
+ .menu{font-size:1.35rem}
+ nav.open #links{flex-wrap:wrap}
+ h2{max-width:75%}
+ .legal h2{max-width:none}
+}
+@media(max-width:28rem){
+ .motion{font-size:.9375rem;padding:3px 8px}
+ .bar{font-size:.875rem}
+ .bar i{display:none}
+}
+@media(prefers-reduced-motion:reduce){.motion{display:none}}
