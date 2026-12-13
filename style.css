@@ -110,7 +110,16 @@ footer p{margin-top:1.5vw;font-size:15px}
 .fly,.tongue{opacity:0}
 .desert{--span:1200px}
 .desert .runner{transform:translateX(calc(-.75 * var(--span)))}
-.lookout{transform:translateX(calc(-.41 * var(--span,1200px)))}
+/* Keep the left ridge in view when the footer is cropped on phones. */
+@media(max-width:950px){
+ footer>svg.desert{margin-left:0}
+ .sand-track,.ridge-plants{transform:translateX(calc(var(--span) - 1200px))}
+ .ridge-plants{transform:translate(calc(var(--span) - 1200px),var(--rise,0px))}
+ .far-grass{display:none}
+}
+@media(max-width:375px){
+ .ridge-plants>g:not(:first-child){display:none}
+}
 @property --pace{syntax:"<number>";inherits:true;initial-value:0}
 @media(prefers-reduced-motion:no-preference){
  .ant{animation:forage var(--crossing) linear calc(var(--phase) * var(--crossing)) infinite}

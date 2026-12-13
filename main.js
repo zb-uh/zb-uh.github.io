@@ -27,11 +27,15 @@ const observer = new IntersectionObserver(entries => {
   syncGaits();
 });
 document.querySelectorAll('.scene').forEach(scene => observer.observe(scene));
-// The footer landscape is cropped from the left on narrow screens.
+// Fit the lizard's path to the visible width of the footer.
 const dunes = document.querySelector('.desert');
 new ResizeObserver(() => {
   const visibleWidth = dunes.parentElement.clientWidth / dunes.getBoundingClientRect().width;
-  dunes.style.setProperty('--span', visibleWidth * dunes.viewBox.baseVal.width + 'px');
+  const span = visibleWidth * dunes.viewBox.baseVal.width;
+  dunes.style.setProperty('--span',span+'px');
+  // Follow the height of the curved sand line under the two cacti.
+  const rise = 8 + 12*Math.cos((span-279)*Math.PI/320);
+  dunes.style.setProperty('--rise',rise+'px');
 }).observe(dunes.parentElement);
 const mascot = document.querySelector('.mascot');
 mascot.addEventListener('click', () => {
@@ -177,9 +181,10 @@ function poseCoyote(t) {
   const glance = ease(2.55,3.87);
   const headSide = Math.cos(glance*Math.PI/2);
   const sniff = ease(.8,1.45)-ease(1.5,2.38);
-  const hx = shoulder+10*headSide+tilt*5;
-  const hy = chest-16+tilt*2+walk*.65*Math.sin(phase*2-.4)+sniff*3;
-  const angle = headSide*(4+sniff*11)+tilt*15+rub*1.8;
+  const gaze = ease(4.65,5.5)-ease(6,6.6)+ease(8.35,9);
+  const hx = shoulder+10*headSide+tilt*5+gaze*2;
+  const hy = chest-16+tilt*2+walk*.65*Math.sin(phase*2-.4)+sniff*3-gaze*2;
+  const angle = headSide*(4+sniff*11)+tilt*15+rub*1.8-gaze*5;
   move('head',hx,hy,angle);
   const twitch = ease(5.48,5.6)-ease(5.6,5.88);
   move('near-ear',-14*headSide,0,-headSide*18+rub*6+tilt*5);
