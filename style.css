@@ -101,7 +101,9 @@ footer p{margin-top:1.5vw;font-size:15px}
  footer>svg{width:900px;margin-left:calc(100% - 900px)}
 }
 .fly,.tongue{opacity:0}
-.desert .runner{--span:1200px;transform:translateX(calc(-.75 * var(--span)))}
+.desert{--span:1200px}
+.desert .runner{transform:translateX(calc(-.75 * var(--span)))}
+.lookout{transform:translateX(calc(-.41 * var(--span,1200px)))}
 @property --pace{syntax:"<number>";inherits:true;initial-value:0}
 @media(prefers-reduced-motion:no-preference){
  /* Each sprint ends with a still pose. Reset only when fully outside the SVG. */
