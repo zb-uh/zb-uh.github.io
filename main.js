@@ -84,7 +84,7 @@ const runners = [...document.querySelectorAll('.runner')].map(runner => {
 });
 // One walk and settling sequence. Keep time only while the footer is visible.
 const coyote = document.getElementById('coyote');
-const parts = Object.fromEntries([...coyote.querySelectorAll('[id]')].map(node => [node.id,node]));
+const parts = Object.fromEntries(Array.from(coyote?.querySelectorAll('[id]') ?? []).map(node => [node.id,node]));
 let elapsed = 0;
 const scentPause = 2;
 const coyoteDuration = 9 + scentPause;
@@ -247,14 +247,14 @@ let gaitFrame;
 function syncGaits() {
   cancelAnimationFrame(gaitFrame);
   if (reduced.matches) {
-    poseCoyote(coyoteDuration);
+    if (coyote) poseCoyote(coyoteDuration);
     runners.forEach(item => item.pose());
     return;
   }
   if (document.body.classList.contains('still')) return;
   const visible = runners.filter(({runner}) =>
     !runner.closest('.paused') && runner.ownerSVGElement.clientWidth);
-  const showCoyote = !dunes.closest('.paused') && dunes.closest('.seen');
+  const showCoyote = coyote && !dunes.closest('.paused') && dunes.closest('.seen');
   if (!visible.length && !showCoyote) return;
   let last = performance.now();
   function tick(now) {
