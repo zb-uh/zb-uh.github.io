@@ -36,6 +36,8 @@ article{background:white;border:1px solid #e9ecef;border-radius:26px;box-shadow:
 .silk-track{inset:calc(-1 * var(--rim));}
 .silk-track::before{content:"";position:absolute;right:0;top:-10px;height:60px;width:1px;background:#755844}
 .traveler{position:absolute;width:clamp(22px,2.8vw,34px);right:0;top:50px;translate:50% 0}
+.jet{transform:translate(303px,140.73px) rotate(-9.92deg)}
+.phone .jet{transform:translate(1920px,94.93px) rotate(-19.86deg)}
 @media(prefers-reduced-motion:no-preference){
  .traveler{animation:tour 24s linear infinite}
  .silk-track::before{animation:trail 24s linear infinite}
@@ -266,8 +268,10 @@ footer p{margin-top:1.5vw;font-size:15px}
  .bag{transform-origin:882px 278px;animation:swing 7s .4s infinite}
  .cloud{animation:drift 90s -38s linear infinite}
  .slow{animation:drift 120s -47s linear infinite}
- .jet{animation:flight 34s -4s linear infinite}
- .phone .jet{animation-name:flyby}
+ .jet{--crossing:105s;--start:-27s;animation:flight var(--crossing) var(--start) linear infinite}
+ .phone .jet{--crossing:92s;--start:-23s;animation-name:flyby}
+ .airframe{animation:approach var(--crossing) var(--start) linear infinite}
+ @keyframes approach{from{transform:scale(.75)}80%,to{transform:scale(1.24)}}
  .birds{animation:glide 40s linear infinite alternate}
  .wings{animation:flap 4s infinite}
 
@@ -289,8 +293,28 @@ footer p{margin-top:1.5vw;font-size:15px}
  @keyframes swing{25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
  @keyframes wave{25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
  @keyframes drift{from{transform:translateX(-750px)}to{transform:translateX(820px)}}
- @keyframes flight{0%{transform:translate(-420px,44px)}41%,100%{transform:translate(1210px,-127px)}}
- @keyframes flyby{0%{transform:translate(-190px,20px)}41%,100%{transform:translate(450px,-47px)}}
+ @keyframes flight{
+  0%{transform:translate(-37px,203.06px) rotate(-10.86deg)}
+  12.5%{transform:translate(153px,167.52px) rotate(-10.33deg)}
+  25%{transform:translate(343px,133.77px) rotate(-9.81deg)}
+  37.5%{transform:translate(533px,101.83px) rotate(-9.28deg)}
+  50%{transform:translate(723px,71.70px) rotate(-8.75deg)}
+  62.5%{transform:translate(913px,43.37px) rotate(-8.21deg)}
+  75%{transform:translate(1103px,16.85px) rotate(-7.68deg)}
+  87.5%{transform:translate(1293px,-7.87px) rotate(-7.14deg)}
+  100%{transform:translate(1483px,-30.79px) rotate(-6.61deg)}
+ }
+ @keyframes flyby{
+  0%{transform:translate(1775px,149.82px) rotate(-21.60deg)}
+  12.5%{transform:translate(1852.5px,119.86px) rotate(-20.68deg)}
+  25%{transform:translate(1930px,91.33px) rotate(-19.74deg)}
+  37.5%{transform:translate(2007.5px,64.24px) rotate(-18.79deg)}
+  50%{transform:translate(2085px,38.60px) rotate(-17.83deg)}
+  62.5%{transform:translate(2162.5px,14.39px) rotate(-16.86deg)}
+  75%{transform:translate(2240px,-8.37px) rotate(-15.88deg)}
+  87.5%{transform:translate(2317.5px,-29.69px) rotate(-14.89deg)}
+  100%{transform:translate(2395px,-49.57px) rotate(-13.89deg)}
+ }
  @keyframes glide{to{transform:translate(-120px,16px)}}
  @keyframes flap{0%,15%,100%{transform:scaleY(1)}7%{transform:scaleY(.6)}}
 
