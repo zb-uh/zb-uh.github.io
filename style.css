@@ -23,7 +23,7 @@ h1{font-size:7.5vw;letter-spacing:-.06em;line-height:1.12;font-weight:900}
 .key.light{color:#1864ab;background:white;border-color:#d5dfe8;box-shadow:0 5px #ced4da,0 9px 10px #37475a22}
 .intro .key{font-size:clamp(15px,1.65vw,28px)}
 .mascot{position:absolute;z-index:1;width:17.5%;left:61.67%;top:10.94%;line-height:0}
-.mascot svg{scale:.8;width:100%;overflow:visible}
+.mascot svg{scale:.56;width:100%;overflow:visible}
 h2,small{text-transform:uppercase;letter-spacing:.08em;font-size:17px;font-weight:850}
 h2{margin-bottom:22px}
 #work{margin:max(70px,4.6vw) auto 110px}
@@ -401,7 +401,7 @@ footer p{margin:.8rem 0}
  header{min-height:143.6vw;padding: max(5rem,27vw) 0 37vw}
  .intro{font-size:max(1rem,5.2vw);width:88%;left:6%}
  .intro p{max-width:62%}
- .mascot{top:max(4.5rem,34vw)}
+ .mascot{top:max(4.5rem,48vw)}
  .intro .key{font-size:1rem;min-width:5em;padding:.65em 1em}
  .posts h3{font-size:1.35rem}
  .posts small{margin-right:18%}
